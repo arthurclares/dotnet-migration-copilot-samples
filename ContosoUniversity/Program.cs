@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.AspNetCore.SystemWebAdapters;
 using ContosoUniversity;
 using ContosoUniversity.Data;
 using ContosoUniversity.Services;
@@ -19,15 +18,6 @@ builder.Services.AddDbContext<SchoolContext>(options =>
 
 // Register application services
 builder.Services.AddScoped<NotificationService>();
-
-builder.Services.AddSystemWebAdapters()
-    .AddWrappedAspNetCoreSession()
-    .AddJsonSessionSerializer(options =>
-    {
-        options.RegisterKey<string>("MachineName");
-        options.RegisterKey<string>("SessionStartTime");
-    })
-    .AddHttpApplication<MvcApplication>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -54,7 +44,6 @@ app.UseStaticFiles();
 
 app.UseRouting();
 app.UseSession();
-app.UseSystemWebAdapters();
 
 // Configure default MVC route
 app.MapControllerRoute(

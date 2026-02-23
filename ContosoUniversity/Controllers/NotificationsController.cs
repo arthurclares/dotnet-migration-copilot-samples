@@ -3,11 +3,16 @@ using System.Collections.Generic;
 using ContosoUniversity.Services;
 using ContosoUniversity.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
 
 namespace ContosoUniversity.Controllers
 {
     public class NotificationsController : BaseController
     {
+        public NotificationsController(IWebHostEnvironment env, NotificationService notifService) 
+            : base(env, notifService)
+        {
+        }
         // GET: api/notifications - Get pending notifications for admin
         [HttpGet]
         public JsonResult GetNotifications()
@@ -30,14 +35,14 @@ namespace ContosoUniversity.Controllers
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Error retrieving notifications: {ex.Message}");
-                return Json(new { success = false, message = "Error retrieving notifications" }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = false, message = "Error retrieving notifications" });
             }
 
             return Json(new { 
                 success = true, 
                 notifications = notifications,
                 count = notifications.Count 
-            }, JsonRequestBehavior.AllowGet);
+            });
         }
 
         // POST: api/notifications/mark-read

@@ -3,17 +3,21 @@ using ContosoUniversity.Services;
 using ContosoUniversity.Models;
 using ContosoUniversity.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Hosting;
 
 namespace ContosoUniversity.Controllers
 {
     public abstract class BaseController : Controller
     {
         protected SchoolContext db;
-        protected NotificationService notificationService = new NotificationService();
+        protected NotificationService notificationService;
+        protected IWebHostEnvironment webHostEnvironment;
 
-        public BaseController()
+        public BaseController(IWebHostEnvironment env, NotificationService notifService)
         {
             db = SchoolContextFactory.Create();
+            webHostEnvironment = env;
+            notificationService = notifService;
         }
 
         protected void SendEntityNotification(string entityType, string entityId, EntityOperation operation)
