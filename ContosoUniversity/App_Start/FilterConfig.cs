@@ -1,13 +1,12 @@
+// This file is no longer used in .NET Core
+// Global filters are configured in Program.cs using builder.Services.AddControllersWithViews()
 
 namespace ContosoUniversity
 {
     public class FilterConfig
     {
-        public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-        {
-            filters.Add(new HandleErrorAttribute());
-            // Remove the global authorization filter since we're implementing role-based authorization
-            // filters.Add(new AuthorizeAttribute()); // Require authentication for all controllers
-        }
+        // Note: Global filter registration has been moved to Program.cs
+        // Error handling is now done via app.UseExceptionHandler() middleware
+        // This class is retained for backward compatibility but is no longer actively used
     }
 }

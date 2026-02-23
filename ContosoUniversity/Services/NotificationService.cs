@@ -1,34 +1,21 @@
 using System;
-using System.Messaging;
-using System.Configuration;
 using ContosoUniversity.Models;
 using Newtonsoft.Json;
+using Microsoft.Extensions.Logging;
 
 namespace ContosoUniversity.Services
 {
+    // TODO: Replace with modern message queue (Azure Service Bus, RabbitMQ, etc.)
+    // System.Messaging (MSMQ) is not supported in .NET Core
+    // This is a temporary stub implementation
     public class NotificationService
     {
-        private readonly string _queuePath;
-        private readonly MessageQueue _queue;
+        private readonly ILogger<NotificationService> _logger;
 
-        public NotificationService()
+        public NotificationService(ILogger<NotificationService> logger = null)
         {
-            // Get queue path from configuration or use default
-            _queuePath = ConfigurationManager.AppSettings["NotificationQueuePath"] ?? @".\Private$\ContosoUniversityNotifications";
-            
-            // Ensure the queue exists
-            if (!MessageQueue.Exists(_queuePath))
-            {
-                _queue = MessageQueue.Create(_queuePath);
-                _queue.SetPermissions("Everyone", MessageQueueAccessRights.FullControl);
-            }
-            else
-            {
-                _queue = new MessageQueue(_queuePath);
-            }
-            
-            // Configure queue formatter
-            _queue.Formatter = new XmlMessageFormatter(new Type[] { typeof(string) });
+            _logger = logger;
+            // TODO: Initialize modern message queue client here
         }
 
         public void SendNotification(string entityType, string entityId, EntityOperation operation, string userName = null)
@@ -52,45 +39,30 @@ namespace ContosoUniversity.Services
                 };
 
                 var jsonMessage = JsonConvert.SerializeObject(notification);
-                var message = new Message(jsonMessage)
-                {
-                    Label = $"{entityType} {operation}",
-                    Priority = MessagePriority.Normal
-                };
-
-                _queue.Send(message);
+                
+                // TODO: Send to modern message queue instead of MSMQ
+                // For now, just log the notification
+                _logger?.LogInformation($"Notification: {jsonMessage}");
+                System.Diagnostics.Debug.WriteLine($"Notification: {jsonMessage}");
             }
             catch (Exception ex)
             {
                 // Log error but don't break the main operation
+                _logger?.LogError($"Failed to send notification: {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"Failed to send notification: {ex.Message}");
             }
         }
 
         public Notification ReceiveNotification()
         {
-            try
-            {
-                var message = _queue.Receive(TimeSpan.FromSeconds(1));
-                var jsonContent = message.Body.ToString();
-                return JsonConvert.DeserializeObject<Notification>(jsonContent);
-            }
-            catch (MessageQueueException ex) when (ex.MessageQueueErrorCode == MessageQueueErrorCode.IOTimeout)
-            {
-                // No messages available
-                return null;
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Failed to receive notification: {ex.Message}");
-                return null;
-            }
+            // TODO: Receive from modern message queue instead of MSMQ
+            // For now, return null
+            return null;
         }
 
         public void MarkAsRead(int notificationId)
         {
-            // In a real implementation, you might want to store notifications in database as well
-            // for persistence and tracking read status
+            // TODO: Implement with database persistence
         }
 
         private string GenerateMessage(string entityType, string entityId, string entityDisplayName, EntityOperation operation)
@@ -114,7 +86,7 @@ namespace ContosoUniversity.Services
 
         public void Dispose()
         {
-            _queue?.Dispose();
+            // TODO: Dispose modern message queue client
         }
     }
 }

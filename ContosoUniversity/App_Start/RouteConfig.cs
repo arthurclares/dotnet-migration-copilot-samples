@@ -1,17 +1,11 @@
+// This file is no longer used in .NET Core
+// Route configuration is done in Program.cs using app.MapControllerRoute()
 
 namespace ContosoUniversity
 {
     public class RouteConfig
     {
-        public static void RegisterRoutes(RouteCollection routes)
-        {
-            routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
-
-            routes.MapRoute(
-                name: "Default",
-                url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
-            );
-        }
+        // Note: Route registration has been moved to Program.cs using app.MapControllerRoute()
+        // This class is retained for backward compatibility but is no longer actively used
     }
 }

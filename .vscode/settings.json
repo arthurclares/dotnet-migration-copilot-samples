@@ -1,5 +1,7 @@
 {
     "chat.tools.terminal.autoApprove": {
-        "git commit": true
+        "git commit": true,
+        "dotnet build": true,
+        "git add": true
     }
 }

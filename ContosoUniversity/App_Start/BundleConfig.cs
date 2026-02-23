@@ -1,28 +1,12 @@
-using System.Web.Optimization;
+// This file is no longer used in .NET Core
+// Script and style bundling works differently in ASP.NET Core
+// See https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 
 namespace ContosoUniversity
 {
     public class BundleConfig
     {
-        public static void RegisterBundles(// TODO Script and style bundling works differently in ASP.NET Core. BundleCollection should be replaced by alternative bundling technologies. For more details see https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification.
-BundleCollection bundles)
-        {
-            bundles.Add(new ScriptBundle("~/bundles/jquery").Include(
-                        "~/Scripts/jquery-{version}.js"));
-
-            bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
-                        "~/Scripts/jquery.validate*"));
-
-            bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
-                        "~/Scripts/modernizr-*"));
-
-            bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
-                      "~/Scripts/bootstrap.js",
-                      "~/Scripts/respond.js"));
-
-            bundles.Add(new StyleBundle("~/Content/css").Include(
-                      "~/Content/bootstrap.css",
-                      "~/Content/site.css"));
-        }
+        // Note: Bundle registration has been moved to direct script/style tags in _Layout.cshtml
+        // This class is retained for backward compatibility but is no longer actively used
     }
 }
