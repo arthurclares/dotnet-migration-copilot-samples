@@ -4,6 +4,11 @@
         "dotnet build": true,
         "git add": true,
         "dotnet clean": true,
-        "dotnet restore": true
+        "dotnet restore": true,
+        "dotnet run": true,
+        "/^dotnet --list-runtimes \\| Select-String -Pattern \"Microsoft\\.AspNetCore\\.App\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
     }
 }

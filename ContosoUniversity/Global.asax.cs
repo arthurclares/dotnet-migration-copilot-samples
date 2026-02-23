@@ -1,29 +1,11 @@
 using System;
-using System.Web;
-using Microsoft.EntityFrameworkCore;
-using ContosoUniversity.Data;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace ContosoUniversity
 {
-    public class MvcApplication : HttpApplication
+    // Note: This file is retained for backward compatibility but is no longer used in ASP.NET Core
+    // All application startup logic has been moved to Program.cs
+    public class MvcApplication
     {
-        protected void Application_Start()
-        {
-            // Note: Route, filter, and bundle configuration has been moved to Program.cs
-            // Database initialization is now handled in Program.cs using dependency injection
-        }
-
-        private void InitializeDatabase()
-        {
-            var connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString;
-            var optionsBuilder = new DbContextOptionsBuilder<SchoolContext>();
-            optionsBuilder.UseSqlServer(connectionString);
-            
-            using (var context = new SchoolContext(optionsBuilder.Options))
-            {
-                DbInitializer.Initialize(context);
-            }
-        }
+        // Application startup is now handled in Program.cs
     }
 }
